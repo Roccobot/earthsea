@@ -1,12 +1,9 @@
 # AGENTS.md: le regole di `Roccobot/earthsea`
 
 > **Cos'è questo file.** Quello che ogni agente legge all'avvio in questo repo: Codex lo legge
-> da sé, Claude Code lo importa da `CLAUDE.md`. Contiene due blocchi: il
-> **nucleo universale**, copiato da `rules/Core.md` di `Roccobot/tools` e da modificare solo là,
-> e il **nucleo del repo**, cioè le sue regole in una riga col rimando a `Rules.md`, che ne dà il
-> testo completo e il perché.
-> ⚠️ **`Rules.md` non si carica da sé, su nessuna piattaforma** (dal 2026-10-10): si legge per
-> intero prima di lavorare su una cosa di cui parla, e le righe qui sotto dicono in quale sezione.
+> da sé, Claude Code lo importa da `CLAUDE.md`. Il blocco fra `core:begin` e `core:end` è il
+> nucleo universale, copiato da `rules/Core.md` di `Roccobot/tools`; sotto c'è la parte di questo
+> repo.
 
 <!-- core:begin (generated from rules/Core.md: edit there, never here) -->
 
@@ -103,77 +100,19 @@ Un file più specifico vince **dove parla**, e il suo silenzio non è una deroga
 
 ## 🧭 Il nucleo di `earthsea`
 
-- **Che cos'è**: 'I Grandi di Terramare', la classifica dei personaggi del ciclo di Terramare,
-  pubblicata da Pages su <https://roccobot.github.io/earthsea/>. Il motore è una **copia
-  adattata** di 'I Grandi di Arda', e i commenti che parlano di Tolkien si toccano solo quando si
-  tocca quel codice (`Rules.md` § '🧹 Residui del motore di provenienza (debito dichiarato)').
-- **Il nucleo del funzionamento è lo stesso di 'I Grandi di Arda'** (regola dell'utente): cambiano
-  lore e design, e una modifica al funzionamento si porta sull'altro sito nello stesso giro
-  (`Rules.md` § '🪞 Il nucleo del funzionamento è lo stesso del sito gemello').
-- **La lista si disegna a tratti mentre si scorre** (dalla `2.95`), e la lista intera la disegna
-  `disegnaTutto` (salto in fondo, `Cmd`/`Ctrl`+`F`, `?d=full`, riordino, admin); un banco che misura la
-  lista intera usa `?d=full` (`Rules.md` § '📜 Le card nascono mentre si scorre: il disegno A TRATTI').
-- **Ramo principale `main`**; le regole trasversali vivono nell'hub, e il flusso dati (`dati.js`
-  e il Worker) è una modifica pesante, da concordare prima (il `Rules.md` dell'hub § '🌿 Branch,
-  allineamento e push').
-- **Si modificano `index.src.html` e `admin.src.js`**: `index.html`, `app.js` e `admin.js` li
-  genera l'Action `earthsea-minify.yml`, e una modifica fatta là la cancella il build dopo
-  (`Rules.md` § '⚠️⚠️⚠️ SI MODIFICANO `index.src.html` E `admin.src.js`: `index.html` E
-  `admin.js` SONO GENERATI').
-- **Versione SlimVer, fonte unica `var datiVersion` in `dati.js`**, col badge di
-  `index.src.html` come ripiego allineato; si verifica su
-  <https://roccobot.github.io/earthsea/dati.js> (`Rules.md` § '🔢 Versione'). L'editor admin
-  bumpa `+0,01` sui soli salvataggi dei testi (`Rules.md` § '🔢 Chi bumpa la versione: i soli
-  CONTENUTI').
-- **Il Worker di questo sito non si scambia con quello di Arda**, o le voci di Terramare finiscono
-  sul dataset di Arda senza errori; i commenti di `dati.js` si conservano, e una riga riscritta si
-  prova col comando di quella sezione (`Rules.md` § '🔐 Il proxy admin è SUO, e la separazione è
-  la salvaguardia').
-- **Il dataset è dell'utente**: le divergenze fra i suoi dati e le fonti non si correggono
-  d'ufficio, si chiedono **una per una** e senza cercare una regola generale. Le posizioni chieste
-  nella forma *X dopo Y* si applicano per nome, mai per indice, e la classifica si conta in
-  pagina, dove gli apocrifi hanno una numerazione propria (`Rules.md` § '⚠️⚠️ Stato: lo
-  Schedario è IMPORTATO, e il dataset è verificato sulle fonti').
-- **Una voce nuova segue l'indice dei passi** (nome, genere provato sull'inglese, origine, badge,
-  citazione, posizione), e nasce sempre regolare (`Rules.md` § '🧾 Come nasce una VOCE NUOVA:
-  l'indice dei passi').
-- **Un animale di una specie nuova entra in `TIPI_ANIMALE` nelle due lingue**, o la sua card
-  finisce fra gli uomini senza nessun errore; una classe-etichetta nuova va anche in
-  `TYPE_LABEL` (`Rules.md` § '🐈 Gli ANIMALI: una categoria, tante etichette').
-- **I badge si assegnano da criteri scritti**: `nomeged`, `arcimago` e `signoredraghi` dai soli
-  elenchi del canone o dell'utente, `veronoto` si ricava da `vero_nome` attraverso `haBadge`, e
-  `stregone` e `mago` non si assegnano mai insieme (`Rules.md` § '🏅 I badge e il genere' e
-  § '✅ I 19 confrontati con Wikipedia').
-- **Le citazioni seguono l'edizione 'Frankenstein'**: testo Mondadori coi nomi Nord (`mago`, mai
-  `magio`), la più corta fra le valide (`Rules.md` § '📖 Le CITAZIONI nella card: testo
-  Mondadori, nomi Nord' e § '🧟 Un testo che nessuna edizione ha, e la ragione per cui va bene').
-- **Le due metà del dataset**: l'italiano lo sceglie l'utente, l'inglese si prende dalle fonti.
-  Una forma inglese fra i nomi alternativi italiani copre l'altra edizione e non si ripete in
-  `nomi_alternativi_en`, e `vero_nome` non ha un gemello `_en` (`Rules.md` § '🌐 Le due metà del
-  dataset: l'italiano è dell'utente, l'inglese è mio').
-- **Le scelte editoriali dichiarate vincono sulle fonti** (`Tuaho`, alcuni badge, i nomi Nord):
-  un audit che le segnala sbaglia, e prima di correggere una forma assente dalle fonti si
-  controlla se è una scelta dell'utente (`Rules.md` § '📖 Le CITAZIONI nella card: testo
-  Mondadori, nomi Nord').
-- **Un censimento sul corpus si chiude sul conto per file**, mai su un `head`, e l'uscita di un
-  banco si legge intera (`Rules.md` § '📏 Come si misura il jitter senza farsi ingannare dal
-  proprio metro').
-- **Anti-jitter**: al cambio lingua niente si muove, né le card né i componenti; si misura a
-  Pannello chiuso, col locale `it-IT` e sullo stile calcolato (`Rules.md` § '🪞 L'ANTI-JITTER, e
-  perché una misura sola diceva zero mentre l'occhio vedeva muoversi'), e la misura gira a lotti
-  (`Rules.md` § '🧮 La misura gira A LOTTI, e le card in vista vengono prima').
-- **Pannello e Console sono due cose**: il Pannello è la modale del FAB coi filtri del
-  visitatore, la Console è l'editor admin che salva in `dati.js` per tutti, e una richiesta che
-  nomina l'una non si applica all'altra (`Rules.md` § '📍 Segno o parola nella colonna origine, e
-  lo decide la CONSOLE').
-- **Un elenco scritto a mano dimentica i campi nati dopo** (`TIPI_ANIMALE`, `TYPE_LABEL`,
-  `BADGE_ADJUST_UNITS`, i campi della ricerca): chi ne aggiunge uno al motore lo ricava dal
-  dataset o da un elenco che il codice usa già (`Rules.md` § '🔍 La ricerca del sito, dal TOCCO
-  LUNGO sul FAB').
-- **Le chiavi di `localStorage` hanno il prefisso `earthsea-`**, perché l'origine
-  `roccobot.github.io` è la stessa di Arda (`Rules.md` § '🗄️ Le chiavi di `localStorage` hanno
-  il prefisso `earthsea-`').
-- **Il logo vive in due posti**, `FAB_LOGO_D` (un elenco di tracciati) e `icons/Earthsea.svg`, e
-  favicon e icone dell'app si rigenerano con `scripts/earthsea-icons.js`, che scrive anche i
-  colori del manifest (`Rules.md` § '🔆 Il logo del FAB' e § '🔖 Favicon e icone dell'app
-  installabile').
+- ⚠️ **Sito concluso**: non si aggiungono funzioni né contenuti; si interviene solo per correggere
+  errori, con una modifica minima, e per questo si legge prima il backup delle regole in `tools`
+  (`archive/projects/Terramare/Rules.md`). Le regole non vivono più in OAM.
+- **Che cos'è**: 'I Grandi di Terramare', la classifica dei personaggi del ciclo di Terramare, pubblicata da Pages su <https://roccobot.github.io/earthsea/>; ramo
+  principale `main`. Il motore è lo stesso di 'I Grandi di Arda' (`Roccobot/arda`): un
+  errore del funzionamento comune si corregge nei due siti. `Rules.md` elenca solo i titoli delle
+  sezioni archiviate.
+- **Si modificano i sorgenti** `index.src.html` e `admin.src.js`: `index.html`, `app.js` e
+  `admin.js` li genera l'Action `earthsea-minify.yml`.
+- **Nessun segreto nel client**: la parola d'ordine admin e il `GITHUB_PAT` vivono solo come secret
+  del Worker di amministrazione (`worker/`), che ha le sue regole in
+  `archive/projects/Terramare/Worker-rules.md` di `tools`.
+- **Fatti e versione**: i fatti si verificano sul canone archiviato in `archive/canons/Earthsea.md`
+  di `tools`, e le scelte editoriali del backup vincono sul canone; la versione è `var datiVersion`
+  in testa a `dati.js`, col badge di `index.src.html` allineato, e la pubblicazione si verifica su
+  `https://roccobot.github.io/earthsea/dati.js` con `Cache-Control: no-cache`.
