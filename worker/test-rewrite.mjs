@@ -139,5 +139,21 @@ prova('sorgente vuoto -> errore', () => {
   return r.error === 'src-vuoto' || ('errore: ' + r.error);
 });
 
+console.log('\n7. Testi e config col DOLLARO: nel file arrivano come sono');
+const DOLLARI = "a$'b$&c$$d$`e";
+const dati7 = dati.map(d => Object.assign({}, d));
+dati7[0].descrizione = DOLLARI;
+const cc7 = JSON.parse(JSON.stringify(cc));
+cc7.map[DOLLARI] = 'man';
+const r7 = rewriteDatiFile(src, dati7, '0.32', cc7, null, null);
+prova('non torna errore', () => r7.error ? r7.error : true);
+prova('il file si valuta, e testo e config sono identici', () => {
+  const g = {};
+  new Function('g', r7.text + '\ng.dati = dati; g.cardColors = cardColors;')(g);
+  if (g.dati.length !== dati.length) return 'voci ' + g.dati.length;
+  if (g.dati[0].descrizione !== DOLLARI) return g.dati[0].descrizione;
+  return g.cardColors.map[DOLLARI] === 'man' || 'config cambiata';
+});
+
 console.log('\n' + (falliti ? 'PROVE FALLITE: ' + falliti : 'tutte le prove passate'));
 process.exit(falliti ? 1 : 0);

@@ -11,6 +11,20 @@
 > del repo dell'hub, e i percorsi dei commit di allora cominciano con `top/`.
 > Le voci vanno dalla più recente alla più vecchia.
 
+## 📖 La nota segnaposto sulle edizioni
+
+- **Che cosa faceva**: era la nota sulle edizioni di riferimento, ereditata da 'I Grandi di Arda' e
+  mai scritta: nelle due lingue diceva di essere un segnaposto, in attesa del canone. Nessun comando
+  della pagina la apriva, e si raggiungeva solo dall'indirizzo `?ita`, che oggi apre la vista di
+  partenza.
+- **Tolta il 2026-12-23**, per scelta dell'utente: il sito è concluso, e una promessa di
+  completamento non serve a chi legge. La nota vera sulle traduzioni resta su 'I Grandi di Arda'.
+- **Si recupera dal commit `339a6ed`** del ramo `main`, uno degli ultimi che la contengono ancora
+  (versione `2.99`). Dove viveva: in `index.src.html`, la rotta `ita` di `SHARE_ROUTES`, i testi
+  `INFO_NOTE_HTML_IT` e `INFO_NOTE_HTML_EN`, la funzione `showInfoNote`, la variabile `infoReturn` e
+  le regole CSS `.info-note-box`.
+- Il comando che mostra la pagina di allora: `git show 339a6ed:index.src.html`.
+
 ## 🚻 Le misure proprie dei simboli di genere
 
 - **Che cosa facevano**: i due simboli di genere (maschio e femmina) avevano ognuno le sue

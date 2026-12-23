@@ -124,7 +124,7 @@ html { scroll-behavior:smooth; overflow-y:scroll; }
    del Pannello), quindi gli allineamenti restano intatti; scalare il solo font-size
    invece li romperebbe (testo più grande ma passo fermo a 31.5px). Verificato:
    nessuno scroll orizzontale da 320px a 1600px, modali e tasti fissi dentro il
-   viewport. Il fattore vive QUI e in ZOOM_BIG_FACTOR (JS), tenuti allineati.
+   viewport. Il fattore vive solo QUI: le misure a runtime rilevano lo zoom da sé.
    Storico: 1.4 (140%) nella v12.14, portato a 1.3 su richiesta dell'utente. */
 html.zoom-big { zoom:1.3; }
 /* Fattore di zoom esposto al CSS (dalla v12.65). Serve ai tetti in `vh` delle
@@ -2797,21 +2797,6 @@ html[data-theme="light"] .fab-modal-confirm.is-pending:hover, html[data-theme="l
 .fmb-discard .fab-modal-charname { text-align:center; }
 .fmb-discard .fab-modal-confirm { padding:0.72rem 0; }
 .fmb-discard .fmc-main { font-size:0.95rem; font-weight:700; }
-/* Modale Info (nota traduzioni, solo IT): box più largo e scrollabile, testo a sinistra. */
-/* Nota 'Traduzione italiana': stessa larghezza e dimensione-testo del viewer
-   delle altre note (.note-viewer-box), per uniformità (era 440px e 0.82rem). */
-.info-note-box { text-align:left; line-height:1.55; }
-.info-note-box h3 { font-family:'Cinzel',serif; font-size:1.15rem; letter-spacing:0.04em; color:var(--note-acc); margin:0 0 .9em; padding:0 1.4em; text-align:center; }
-.info-note-box p { font-size:inherit; color:var(--parchment); opacity:1; line-height:1.55; margin:0 0 .8em; }
-.info-note-box ul { list-style:none; margin:0 0 0.9em; padding:0; }
-.info-note-box li { font-size:inherit; color:var(--parchment); opacity:1; line-height:1.5; margin:0 0 0.5em; padding-left:0.95rem; position:relative; }
-.info-note-box li::before { content:'\203A'; position:absolute; left:0; color:var(--note-acc); opacity:0.85; }
-.info-note-box li strong { color:var(--note-acc); font-weight:700; }
-.info-note-box .info-note-final { display:flex; align-items:center; gap:0.55rem; margin:0.75rem 0 0; padding:0.6rem 0.8rem; border-radius:10px; background:rgba(150,25,40,0.16); border:1px solid rgba(205,70,80,0.42); color:var(--parchment); opacity:1; font-style:normal; font-weight:normal; line-height:1.35; }
-.info-note-box .info-note-ico { flex:none; display:inline-flex; }
-.info-note-box .info-note-ico svg { width:1.2rem; height:1.2rem; stroke:#e06b6b; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-html[data-theme="light"] .info-note-box .info-note-final { background:rgba(180,30,45,0.10); border-color:rgba(180,45,55,0.42); color:#3a1518; }
-html[data-theme="light"] .info-note-box .info-note-ico svg { stroke:#b53030; }
 .fab-modal-confirm.is-danger { background:rgba(170,40,40,0.16);border-color:rgba(212,84,84,0.7);color:#f08a8a; }
 .fab-modal-confirm.is-danger:hover, .fab-modal-confirm.is-danger:focus-visible { background:rgba(170,40,40,0.28);border-color:rgba(232,104,104,0.92); }
 html[data-theme="light"] .fab-modal-confirm.is-danger { background:rgba(180,30,30,0.10);border-color:rgba(190,60,60,0.6);color:#a82020; }
@@ -3226,7 +3211,7 @@ html[data-theme="light"] {
    dava 3,9 alla fonte della citazione, 0.80 dava 4,07 alla genealogia (Lighthouse,
    2.67). Restano tenui, di meno. */
 html[data-theme="light"] .rank-subtitle { opacity:0.9; }
-html[data-theme="light"] .rc-fonte { opacity:0.92; }
+html[data-theme="light"] .rc-fonte { opacity:0.95; }
 html[data-theme="light"] .rank-desc { opacity:0.9; }
 html[data-theme="light"] body {
     background: var(--ink);
@@ -3519,7 +3504,7 @@ html[data-theme="light"] .note-viewer-box p { color:inherit; opacity:1; }
 html[data-theme="light"] .ss-hit:hover, html[data-theme="light"] .ss-hit:focus-visible { background:rgba(104,144,168,0.12); }
 .ss-hit-name { font-family:'Cinzel',serif; font-size:.95rem; }
 .ss-hit-nome .ss-hit-name { color:var(--note-acc); }
-.ss-hit-field { font-size:.7rem; text-transform:uppercase; letter-spacing:.07em; opacity:.6; margin-left:.5rem; }
+.ss-hit-field { font-size:.7rem; text-transform:uppercase; letter-spacing:.07em; opacity:.62; margin-left:.5rem; }
 .ss-hit-snip { display:block; font-size:.84rem; opacity:.8; margin-top:.15rem; }
 .ss-hit-snip mark { background:rgba(210,178,92,0.28); color:inherit; border-radius:2px; padding:0 .1em; }
 html[data-theme="light"] .ss-hit-snip mark { background:rgba(14,107,94,0.18); }
@@ -3732,9 +3717,9 @@ var FEATURES = { genderLegendPill: false, langSwitchMobile: false, oneRing: 'A',
 <body>
 <header>
   <div class="brand-corner">
-    <a class="home-link" href="https://roccobot.me" target="_blank" rel="noopener">roccobot.me</a><span class="version-badge"><span class="vb-v">v</span>2.99</span>
+    <a class="home-link" href="https://roccobot.me" target="_blank" rel="noopener">roccobot.me</a><span class="version-badge"><span class="vb-v">v</span>3.00</span>
   </div>
-  <button class="lang-switch" id="lang-switch" aria-label="Switch language"><span class="ls-face">EN</span><span class="ls-measure" aria-hidden="true">EN</span></button>
+  <button class="lang-switch" id="lang-switch" aria-label="EN, visualizza in inglese"><span class="ls-face">EN</span><span class="ls-measure" aria-hidden="true">EN</span></button>
   <div class="crest" id="crest">Roccobot presenta</div>
   <h1 id="title"><a id="title-link" href="https://roccobot.github.io/earthsea/">Il mondo di Terramare</a></h1>
   <p class="subtitle" id="subtitle">I grandi dell'arcipelago di Terramare, dagli uomini ai draghi</p>
@@ -5298,6 +5283,9 @@ var i18n = {
     // ⚠️ Il crest è l'unica voce che porta un LINK, e la sua stringa tiene il solo verbo:
     // il resto lo compone `scriviCrest` a nodi, perché `innerHTML` è vietato senza deroghe.
     // Dell'intera riga le due lingue cambiano questa parola e nient'altro.
+    // Il nome accessibile del cambio lingua comincia dalla scritta che si vede: chi comanda il
+    // browser con la voce dice quella.
+    langBtn: 'EN, visualizza in inglese',
     crestVerbo: 'presenta',
     title: 'Il mondo di Terramare',
     subtitle: "I grandi dell'arcipelago di Terramare, dagli uomini ai draghi",
@@ -5305,6 +5293,7 @@ var i18n = {
     footer: "Il potere, a Terramare, comincia da un nome."
   },
   en: {
+    langBtn: 'IT, view in Italian',
     crestVerbo: 'presents',
     title: 'The World of Earthsea',
     subtitle: 'The great ones of the Earthsea archipelago, from men to dragons',
@@ -5318,7 +5307,7 @@ var i18n = {
 // document.body.contains nel closure evita che una modale già chiusa venga
 // riaperta, così non serve azzerarla in ogni dismiss.
 var langRefresh = null;
-// ⚠️⚠️ DOVE TORNARE quando si chiude un overlay aperto da un altro (0.91). Le tre
+// ⚠️⚠️ DOVE TORNARE quando si chiude un overlay aperto da un altro (0.91). Le
 // callback esistevano già ma NON erano dichiarate da nessuna parte: l'unica scrittura è
 // `imgvReturn = ...` dentro la modale Risorse, quindi in tutte le altre strade la lettura
 // cadeva su un nome inesistente. In `var` mancante lo sloppy mode perdona la SCRITTURA
@@ -5328,7 +5317,7 @@ var langRefresh = null;
 // `mappa-v`: alla chiusura l'eccezione fermava `dismiss` a metà e **il visualizzatore
 // restava aperto**, cioè il lettore ci restava dentro. Niente errore in console per chi
 // non la guarda: solo una modale che non si chiude.
-var imgvReturn = null, noteReturn = null, infoReturn = null;
+var imgvReturn = null, noteReturn = null;
 // Gemello di langRefresh per il TEMA: una modale aperta il cui contenuto dipende
 // dal tema (es. editor colori, statistiche: swatch/barre calcolati sul tema
 // attivo) registra qui una callback che la ricostruisce nel nuovo tema. La
@@ -5493,6 +5482,16 @@ function scriviCrest(lang) {
   el.appendChild(document.createTextNode(' ' + i18n[lang].crestVerbo));
 }
 
+// Le etichette dei pulsanti fissi, che al cambio lingua non rinascono col Pannello.
+function etichettePulsanti() {
+  var i = currentLang === 'it' ? 0 : 1, filtri = ['Filtri e legenda', 'Filters and legend'][i];
+  document.getElementById('lang-switch').setAttribute('aria-label', i18n[currentLang].langBtn);
+  document.getElementById('ctrl-panel').setAttribute('aria-label', filtri);
+  jumpArm.label(filtri);
+  if (jumpFabsWrap) jumpFabsWrap.querySelectorAll('.jump-fab').forEach(function(b){
+    b.title = b._lbl[i]; b.setAttribute('aria-label', b._lbl[i]);
+  });
+}
 function setLang(lang) {
   currentLang = lang;
   LS.setItem('earthsea-lang', lang);
@@ -5514,6 +5513,7 @@ function setLang(lang) {
   var mc = document.getElementById('modal-close'); if (mc) mc.setAttribute('aria-label', lang === 'it' ? 'Chiudi' : 'Close');
   renderList();
   if (typeof refreshControlPanel === 'function') refreshControlPanel();
+  etichettePulsanti();
   // Qualsiasi altra modale aperta (note, risorse, image viewer, riordino...)
   // si aggiorna nella nuova lingua tramite la callback che ha registrato.
   if (typeof langRefresh === 'function') langRefresh();
@@ -6696,6 +6696,9 @@ function genereAttivo(p) {
 // le citazioni per ultime, che sono il testo più lungo e il riscontro meno significativo.
 var SEARCH_FIELDS = ['nome','nome_en','vero_nome','nomi_alternativi','nomi_alternativi_en','appellativi','appellativi_en','tipo','tipo_en','origine','origine_en','fonte','fonte_en','descrizione','descrizione_en','info','info_en','padre','madre','padre_en','madre_en','citazione_voce','citazione_voce_en','citazione','citazione_en','citazione_fonte','citazione_fonte_en'];
 var FIELD_LABEL = { nome:'Nome', nome_en:'Nome EN', nomi_alternativi:'Nomi alt.', nomi_alternativi_en:'Nomi alt. EN', appellativi:'Titoli', appellativi_en:'Titoli EN', tipo:'Tipo', tipo_en:'Tipo EN', origine:'Origine', origine_en:'Origine EN', fonte:'Opera', fonte_en:'Opera EN', descrizione:'Descrizione', descrizione_en:'Descrizione EN', info:'Info', info_en:'Info EN', padre:'Padre', madre:'Madre', padre_en:'Padre EN', madre_en:'Madre EN', vero_nome:'Vero nome', citazione:'Citazione', citazione_en:'Citazione EN', citazione_fonte:'Contesto', citazione_fonte_en:'Contesto EN', citazione_voce:'Firma', citazione_voce_en:'Firma EN' };
+// Le etichette per chi legge in inglese, per nome del campo senza `_en`: là è il campo
+// italiano a prendere la sigla. L'editor admin usa le sole italiane.
+var FIELD_LABEL_EN = { nome:'Name', nomi_alternativi:'Alt. names', appellativi:'Titles', tipo:'Type', origine:'Origin', fonte:'Work', descrizione:'Description', info:'Info', padre:'Father', madre:'Mother', vero_nome:'True name', citazione:'Quote', citazione_fonte:'Context', citazione_voce:'Attribution' };
 // ⚠️⚠️ L'elenco qui sopra NON è la fonte dei campi: la fonte è il DATASET, e `SEARCH_FIELDS`
 // dice soltanto in che ordine guardarli. Un elenco scritto a mano dimentica il campo nato
 // dopo, e lo fa senza dare alcun errore: `origine` è nata con la 0.45 e la ricerca non l'ha
@@ -6746,7 +6749,23 @@ function foldFind(str, qf){
   var lo = f.indexOf(qf); if (lo<0) return null;
   return [ map[lo], (lo+qf.length<=map.length ? map[lo+qf.length-1]+1 : str.length) ];
 }
-function computeMatches(q){
+// Vero per il testo dell'altra lingua. Un campo senza il gemello inglese vale per tutte e due.
+function altraLingua(p, f, lang){ return /_en$/.test(f) ? lang !== 'en' : lang === 'en' && !!p[f + '_en']; }
+// L'ordine dei campi per chi legge in `lang`: davanti i nomi, nelle due lingue, poi i campi
+// della sua lingua e in coda quelli dell'altra, che restano un ripiego. Dentro ogni gruppo
+// l'ordine è quello di `SEARCH_FIELDS`.
+function campiPerLingua(p, campi, lang){
+  var nomi = [], suoi = [], altri = [];
+  campi.forEach(function(f){
+    var altra = altraLingua(p, f, lang);
+    if (f === 'nome' || f === 'nome_en') { if (altra) nomi.push(f); else nomi.unshift(f); }
+    else (altra ? altri : suoi).push(f);
+  });
+  return nomi.concat(suoi, altri);
+}
+// `lang` lo passa la ricerca del sito; l'editor admin non lo passa, e guarda i campi nel loro
+// ordine fisso.
+function computeMatches(q, lang){
   var qf = fold(q.trim()); if (!qf) return [];
   var nameHits = [], other = [];
   for (var i=0;i<dati.length;i++){
@@ -6754,7 +6773,7 @@ function computeMatches(q){
     var isName = (fold(p.nome||'').indexOf(qf)>=0) || (fold(p.nome_en||'').indexOf(qf)>=0)
               || (!p.nome && !p.nome_en && fold(p.vero_nome||'').indexOf(qf)>=0);
     var hf=null, hv=null;
-    var campi = searchFields();
+    var campi = lang ? campiPerLingua(p, searchFields(), lang) : searchFields();
     for (var k=0;k<campi.length;k++){ var f=campi[k], v=p[f]; if (v && fold(v).indexOf(qf)>=0){ hf=f; hv=String(v); break; } }
     if (!hf) continue;
     (isName?nameHits:other).push({ i:i, isName:isName, field:hf, name:(nomeDiRif(p, currentLang === 'it') || '?'), val:hv, qf:qf });
@@ -8505,6 +8524,7 @@ var SS_CAP = 40;   // tetto alle righe disegnate; il conteggio resta quello vero
 function openSiteSearch() {
   if (document.getElementById('site-search')) return;
   var it = currentLang === 'it';
+  var apriva = document.activeElement;   // chi riavrà il fuoco se si chiude senza scegliere
   var m = buildStdModal('site-search'); var bd = m.backdrop;
   var box = document.createElement('div'); box.className = 'std-modal-inner ss-inner'; m.body.appendChild(box);
   var input = document.createElement('input');
@@ -8516,7 +8536,9 @@ function openSiteSearch() {
   box.appendChild(input); box.appendChild(conta); box.appendChild(lista);
   activateStdModal(bd); lockPageScroll(true);
   function chiudi(modo) { dismissStdModal(bd, modo); lockPageScroll(false); document.removeEventListener('keydown', onKey); }
-  function onKey(e) { if (e.key === 'Escape') chiudi(); }
+  // ⚠️ Il fuoco torna DOPO `lockPageScroll(false)`: a chi è ancora `inert` focus() non fa niente.
+  function annulla() { chiudi(); if (apriva && apriva.isConnected) apriva.focus({ preventScroll: true }); }
+  function onKey(e) { if (e.key === 'Escape') annulla(); }
   document.addEventListener('keydown', onKey);
   // ⚠️⚠️ Il click che il browser manda al RILASCIO del tocco lungo cade QUI, sul velo
   // comparso mentre il dito era ancora premuto, e chiude la ricerca nell'istante in cui
@@ -8532,9 +8554,9 @@ function openSiteSearch() {
   if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) bd.classList.add('ss-senza-x');
   bd.addEventListener('click', function(e) {
     if (Date.now() - apertaA < 400) return;
-    if (e.target === bd) chiudi();
+    if (e.target === bd) annulla();
   });
-  m.close.onclick = function(){ chiudi(); };
+  m.close.onclick = annulla;
 
   // Il pezzo che combacia si evidenzia componendo NODI: `snippet()` della Console
   // torna una stringa di markup, e qui vale il divieto non derogabile su `innerHTML`.
@@ -8578,7 +8600,7 @@ function openSiteSearch() {
     var q = input.value.trim();
     while (lista.firstChild) lista.removeChild(lista.firstChild);
     if (!q) { conta.textContent = ''; return; }
-    var tutti = computeMatches(q);
+    var tutti = computeMatches(q, it ? 'it' : 'en');
     conta.textContent = tutti.length
       ? (it ? tutti.length + (tutti.length === 1 ? ' scheda' : ' schede') : tutti.length + (tutti.length === 1 ? ' entry' : ' entries'))
       : (it ? 'Nessun riscontro' : 'No match');
@@ -8589,7 +8611,10 @@ function openSiteSearch() {
       // Il campo si dice solo quando NON è il nome: là il riscontro è già sotto gli occhi.
       if (!r.isName) {
         var f = document.createElement('span'); f.className = 'ss-hit-field';
-        f.textContent = FIELD_LABEL[r.field] || r.field; b.appendChild(f);
+        var base = r.field.replace(/_en$/, '');
+        f.textContent = it ? (FIELD_LABEL[r.field] || r.field)
+          : (FIELD_LABEL_EN[base] || base) + (altraLingua(dati[r.i], r.field, 'en') ? ' IT' : '');
+        b.appendChild(f);
       }
       var s = document.createElement('span'); s.className = 'ss-hit-snip';
       s.appendChild(conEvidenza(r.val, r.qf)); b.appendChild(s);
@@ -8819,11 +8844,6 @@ var EDITORIAL_NOTES = [];
 var NOTE_BY_CHAR = {};
 EDITORIAL_NOTES.forEach(function(n) { (n.refChars || []).forEach(function(c) { if (!NOTE_BY_CHAR[c]) NOTE_BY_CHAR[c] = n; }); });
 
-function noteCharIndex() {
-  var m = {};
-  for (var i = 0; i < dati.length; i++) { var n = dati[i].nome; if (m[n] === undefined) m[n] = i; }
-  return m;
-}
 // Sostituisce i marcatori #{Testo|NomeDati}# con un grassetto semplice: a
 // Terramare i nomi non sono cliccabili, quindi il marcatore serve solo a
 // riconoscere un personaggio nel testo di una nota.
@@ -9065,7 +9085,7 @@ function controlPanelHTML() {
      +   searchBtn
      +   reorderBtn
      +   infoBtn
-     +   '<button class="ctrl-lang-btn" aria-label="' + langLbl + '" title="' + langLbl + '">' + (currentLang === 'it' ? 'EN' : 'IT') + '</button>'
+     +   '<button class="ctrl-lang-btn" aria-label="' + i18n[currentLang].langBtn + '" title="' + langLbl + '">' + (currentLang === 'it' ? 'EN' : 'IT') + '</button>'
      +   '<button class="ctrl-icon-btn ctrl-theme-btn" aria-label="' + themeLbl + '" title="' + themeLbl + '">' + (isLight ? MOON : SUN) + '</button>'
      +   '<button class="ctrl-icon-btn ctrl-share-btn" aria-label="' + shareLbl + '" title="' + shareLbl + '">' + ICON_LINK + '</button>'
      + '</span>'
@@ -9266,6 +9286,8 @@ function controlPanelHTML() {
     // esplicito di eliminarle. Si taglia alla prima ': ' invece di tenere una
     // seconda tabella di stringhe brevi, che divergerebbe dai tooltip delle card:
     // ICON_LABEL resta la fonte unica, e chi non ha spiegazione passa intatto.
+    // Qui l'icona ha già la descrizione accanto: è decorativa, e il lettore di schermo la salta.
+    function legIco(m) { return m.replace('role="img" aria-label="%L%"', 'aria-hidden="true"'); }
     function legLbl(t) { var i = (t || '').indexOf(': '); return i === -1 ? t : t.slice(0, i); }
     function legRow(row, inner, extraCls) {
       if (measure) return '<div class="ctrl-legend-row' + (extraCls ? ' ' + extraCls : '') + '">' + inner + '</div>';
@@ -9307,8 +9329,8 @@ function controlPanelHTML() {
         // I tooltip delle card restano quelli interi di ICON_LABEL.
         var maestroTxt = lang === 'it' ? 'Maestro di Roke' : 'Master of Roke';
         var arcimagoTxt = lang === 'it' ? 'Arcimago di Roke' : 'Archmage of Roke';
-        s += legRow('roke', '<span class="leg-ico">' + BADGE_ICON['maestro'].split('%L%').join('') + '</span><span class="leg-lbl-col">' + maestroTxt + '</span>'
-           + '<span class="leg-group leg-group--roke">' + BADGE_ICON['arcimago'].split('%L%').join('') + '<span>' + arcimagoTxt + '</span></span>');
+        s += legRow('roke', '<span class="leg-ico">' + legIco(BADGE_ICON['maestro']) + '</span><span class="leg-lbl-col">' + maestroTxt + '</span>'
+           + '<span class="leg-group leg-group--roke">' + legIco(BADGE_ICON['arcimago']) + '<span>' + arcimagoTxt + '</span></span>');
         return;
       }
       // ⚠️⚠️ Dove esiste una variante MOBILE si emettono TUTTE E DUE le etichette, e a
@@ -9341,13 +9363,13 @@ function controlPanelHTML() {
       // fino alla `2.55` esisteva su una chiave sola, dove nessuno l'ha vista.
       if (ILS) testo += '<span class="leg-lbl-s">' + legLbl(ILS) + '</span>';
       else if (ILM) testo += '<span class="leg-lbl-s">' + legLbl(ILM) + '</span>';
-      s += legRow(k, '<span class="leg-ico">' + (BADGE_KEY[k] || BADGE_ICON[k]).split('%L%').join('') + '</span><span>' + testo + '</span>');
+      s += legRow(k, '<span class="leg-ico">' + legIco(BADGE_KEY[k] || BADGE_ICON[k]) + '</span><span>' + testo + '</span>');
     });
     if (FEATURES.genderLegendPill) {
       var GLb = GENDER_LABEL[lang] || GENDER_LABEL.it;
       s += '<div class="leg-gender">'
-         + '<span class="leg-g-half">' + GENDER_ICON.m.split('%L%').join('') + '<span>' + GLb.m + '</span></span>'
-         + '<span class="leg-g-half">' + GENDER_ICON.f.split('%L%').join('') + '<span>' + GLb.f + '</span></span>'
+         + '<span class="leg-g-half">' + legIco(GENDER_ICON.m) + '<span>' + GLb.m + '</span></span>'
+         + '<span class="leg-g-half">' + legIco(GENDER_ICON.f) + '<span>' + GLb.f + '</span></span>'
          + '</div>';
     }
     return s;
@@ -9368,7 +9390,7 @@ function controlPanelHTML() {
      +   '<span class="ctrl-ver" id="ctrl-ver"></span>'
      +   '<span class="ctrl-bb-group">'
      +     infoBtn
-     +     '<button class="ctrl-lang-btn" aria-label="' + langLbl + '" title="' + langLbl + '">' + (currentLang === 'it' ? 'EN' : 'IT') + '</button>'
+     +     '<button class="ctrl-lang-btn" aria-label="' + i18n[currentLang].langBtn + '" title="' + langLbl + '">' + (currentLang === 'it' ? 'EN' : 'IT') + '</button>'
      +     '<button class="ctrl-icon-btn ctrl-theme-btn" aria-label="' + themeLbl + '" title="' + themeLbl + '">' + (isLight ? MOON : SUN) + '</button>'
      +     '<button class="ctrl-icon-btn ctrl-share-btn" aria-label="' + shareLbl + '" title="' + shareLbl + '">' + ICON_LINK + '</button>'
      +   '</span>'
@@ -9554,8 +9576,7 @@ function wireControlPanel() {
 // ?<bitmask> (un bit 0/1 per categoria nell'ordine di CATS, zeri finali omessi:
 // es. ?01). Il loader rilegge queste forme (più le legacy ?cat=..., ?tutte,
 // ?all, non più emesse), così riaprire il link riproduce esattamente la vista.
-// ── Permalink degli overlay condivisibili (note, risorse, nota sulla
-//    traduzione) ──
+// ── Permalink degli overlay condivisibili (note, risorse) ──
 // Forma BARE come i permalink delle categorie (?x, ?101): la query È il token.
 // I token sono parole e i bitmask sono di sole cifre, quindi le due famiglie
 // non possono collidere; e un token sconosciuto cade nel ramo che ignora la
@@ -9565,7 +9586,7 @@ function wireControlPanel() {
 // condivisibile una nota nuova non chiede altro che il suo campo 'slug'.
 // ⚠️ Lo slug è UNO SOLO per nota, quindi la parola dev'essere UNIVERSALE e mai
 // di una lingua sola: nomi propri (glorfindel, celeborn), termini elfici
-// (peredhil, eldar, quendi) o abbreviazioni internazionali (res, ita, badge).
+// (peredhil, eldar, quendi) o abbreviazioni internazionali (res, badge).
 // Un token italiano su un link che serve anche i lettori inglesi sarebbe un
 // indirizzo che dichiara una lingua che il contenuto non ha.
 var SHARE_ROUTES = {
@@ -9573,8 +9594,7 @@ var SHARE_ROUTES = {
   // permalink incontra la stessa regola dei due tasti (una risorsa sola = si apre lei), e
   // in inglese non si vede più un elenco di UNA voce. Il visualizzatore riscrive poi la
   // rotta col proprio slug, quindi l'indirizzo si corregge da sé.
-  res: function(){ openMaps(); },
-  ita: function(){ showInfoNote(); }
+  res: function(){ openMaps(); }
 };
 RES_MAPS.forEach(function(r){ SHARE_ROUTES[r.slug] = function(){ openImageViewer(r.src, r.titleIt, r.titleEn, r.slug); }; });
 EDITORIAL_NOTES.forEach(function(n){ SHARE_ROUTES[n.slug] = function(){ openNoteViewer(n); }; });
@@ -9595,7 +9615,8 @@ function setShareRoute(slug) { overlayShare = slug || null; syncUrl(); }
 function makeShareBtn(slug) {
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'note-share';
-  var lbl = currentLang === 'it' ? 'Copia il link a questa nota' : 'Copy the link to this note';
+  // Comincia dalla scritta visibile, come il nome del cambio lingua.
+  var lbl = currentLang === 'it' ? 'Copia link a questa nota' : 'Copy link to this note';
   b.setAttribute('title', lbl); b.setAttribute('aria-label', lbl);
   b.appendChild(svgNodo(ICON_LINK));
   var txt = document.createElement('span');
@@ -9608,10 +9629,12 @@ function makeShareBtn(slug) {
 function buildShareUrl() {
   var base = location.origin + location.pathname;
   var active = CATS.filter(function(c){ return filterState[c]; });
-  // 'tutte le categorie': forma bare ?x.
-  if (active.length === CATS.length) return base + '?x';
+  // ⚠️ La vista di partenza si guarda per prima: qui ha tutte le categorie accese, e nell'altro
+  // ordine ogni aggiornamento della barra scriverebbe ?x su un indirizzo pulito.
   var isDefault = CATS.every(function(c){ return !!filterState[c] === !!FILTER_DEFAULT[c]; });
   if (isDefault) return base;
+  // 'tutte le categorie': forma bare ?x.
+  if (active.length === CATS.length) return base + '?x';
   // bitmask bare: un bit per categoria, zeri finali omessi.
   var bits = CATS.map(function(c){ return filterState[c] ? '1' : '0'; }).join('').replace(/0+$/, '');
   return bits ? base + '?' + bits : base;
@@ -9686,28 +9709,38 @@ function enterReorder() {
 // e il ripristino le ridava nell'ordine del master invece che in quello salvato: un
 // riordino fra due di loro si perdeva in silenzio. Il vero nome è l'unico nome che
 // abbiano, e insieme al nome d'uso copre tutte le voci del dataset.
-// ⚠️ Le bozze salvate PRIMA della 0.91 portano le vecchie chiavi vuote: per quelle 17 voci
-// non combaciano piu e finiscono in coda, che è esattamente quello che già succedeva.
+// ⚠️ Le bozze salvate PRIMA della 0.91 portano le vecchie chiavi vuote: quelle 17 voci non
+// combaciano più, e riprendono il posto che hanno sul server.
 function chiaveOrdine(d){ return d.nome || d.vero_nome || ''; }
-function saveLocalDraft(){ LS.setItem('earthsea-ranking-v1', JSON.stringify(dati.map(chiaveOrdine))); }
+function saveLocalDraft(ordine){ LS.setItem('earthsea-ranking-v1', JSON.stringify((ordine || dati).map(chiaveOrdine))); }
+// I nomi della bozza, o null se non c'è.
+function draftNames(){
+  try {
+    var a = JSON.parse(LS.getItem('earthsea-ranking-v1'));
+    if (!Array.isArray(a)) return null;
+    return (typeof a[0] === 'string') ? a : a.map(function(d){ return d.nome; });
+  } catch(e) { return null; }
+}
 /* Riordino per nome con OMONIMI: mai risolvere con find(), che aggancia
    sempre la PRIMA voce con quel nome. Con due omonimi in classifica la
    seconda occorrenza collassava sulla prima (voce duplicata) e l'altra voce
    veniva scartata: caso reale del salvataggio riordino v2.00, che duplicò
    Galdor e Rúmil perdendo il Galdor dei Porti e il Rúmil Silvano. Qui si
    consuma una CODA per nome (la n-esima occorrenza del nome nell'ordine
-   salvato prende la n-esima voce con quel nome); le voci non citate
-   dall'ordine salvato si accodano in fondo nell'ordine originale. */
+   salvato prende la n-esima voce con quel nome). Una voce che l'ordine
+   salvato non cita (nuova, o rinominata da un altro browser) va subito dopo
+   quella che la precede sul server: in fondo cambierebbe posto senza avviso. */
 function orderByNames(master, names) {
   var buckets = {};
   master.forEach(function(d){ var k = chiaveOrdine(d); (buckets[k] = buckets[k] || []).push(d); });
   var picked = [];
   names.forEach(function(n){ var q = buckets[n]; if (q && q.length) picked.push(q.shift()); });
   var used = new Set(picked);
-  return picked.concat(master.filter(function(d){ return !used.has(d); }));
+  master.forEach(function(d, i){ if (!used.has(d)) picked.splice(i ? picked.indexOf(master[i - 1]) + 1 : 0, 0, d); });
+  return picked;
 }
 function restoreServerOrder(){
-  dati = orderByNames(dati.slice(), DATI_SERVER_ORDER);
+  dati = DATI_SERVER_ORDER.slice();
   clearDraftOrderKeys();
 }
 function hideSaveFab(){ var f = document.getElementById('fab-container'); if (f) f.remove(); }
@@ -9806,50 +9839,6 @@ function showDesktopReorderModal(){
   box.appendChild(mkBtn(T.dRestore, 'is-danger', function(){ dismiss(); restoreServerOrder(); renderList(); enableDragDrop(); hideSaveFab(); }));
 }
 
-// Nota sulle edizioni (tasto Info): SEGNAPOSTO nelle due lingue. Le edizioni
-// italiane e inglesi di riferimento si scriveranno qui quando il canone del
-// progetto sarà stato compilato sulle fonti, e non prima: una nota che nomina
-// edizioni non verificate sarebbe una fonte inventata. Riusa la modale
-// .fab-modal-overlay con il box allargato .info-note-box.
-var INFO_NOTE_HTML_IT =
-  '<div class="info-note">'
-  + '<h3>Nota sui testi</h3>'
-  + '<p>⚠️ Questa nota è un segnaposto: le edizioni di riferimento per Terramare, '
-  + 'italiane e inglesi, saranno indicate qui quando il canone del progetto sarà '
-  + 'stato compilato sulle fonti.</p>'
-  + '</div>';
-var INFO_NOTE_HTML_EN =
-  '<div class="info-note">'
-  + '<h3>About the editions</h3>'
-  + '<p>⚠️ This note is a placeholder: the reference editions for Earthsea, Italian '
-  + 'and English alike, will be listed here once the canon of this project has been '
-  + 'compiled from the sources.</p>'
-  + '</div>';
-function showInfoNote() {
-  if (document.getElementById('fab-modal')) return;
-  NOTE_ACC_IDX = null; // nessuna provenienza: accento globale del tema
-  // Guscio-modale standard (come note/risorse): id 'fab-modal' mantenuto per le
-  // guardie 'overlay aperto' e gli handler Escape che lo cercano per id.
-  var m = buildStdModal('fab-modal'); var overlay = m.backdrop;
-  var box = document.createElement('div'); box.className = 'info-note-box'; m.body.appendChild(box);
-  box.appendChild(htmlCostante(currentLang === 'it' ? INFO_NOTE_HTML_IT : INFO_NOTE_HTML_EN));
-  // Il tasto va DOPO il titolo, che qui arriva dentro il blocco di markup:
-  // si aggancia al suo h3 invece di ricomporre la nota a nodi.
-  var infoH3 = box.querySelector('h3');
-  if (infoH3) infoH3.insertAdjacentElement('afterend', makeShareBtn('ita'));
-  setShareRoute('ita');
-  activateStdModal(overlay); lockPageScroll(true);
-  // Chiusura reale (× / Esc / backdrop): se aperta dalla modale 'Risorse e
-  // note', vi ritorna (infoReturn). Il cambio lingua NON passa di qui (usa
-  // langRefresh, che preserva infoReturn).
-  function dismiss(){ var back = !!infoReturn; setShareRoute(null); dismissStdModal(overlay, back ? 'fast' : null); lockPageScroll(false); document.removeEventListener('keydown', onKey); var r = infoReturn; infoReturn = null; if (r) r(); }
-  function onKey(e){ if (e.key === 'Escape') dismiss(); }
-  document.addEventListener('keydown', onKey);
-  m.close.onclick = dismiss;
-  overlay.addEventListener('click', function(e){ if (e.target === overlay) dismiss(); });
-  langRefresh = function(){ if (!document.body.contains(overlay)) { langRefresh = null; return; } document.removeEventListener('keydown', onKey); dismissStdModal(overlay, 'now'); langRefresh = null; showInfoNote(); };
-}
-
 // L'animazione 'dito che scorre' va in scena UNA volta sola per caricamento
 // pagina: flag in memoria (si azzera solo ricaricando), niente localStorage.
 var scrollHintPlayed = false;
@@ -9908,10 +9897,6 @@ function toggleControlPanel(skipSheetAnim) {
   }
 }
 
-// Fattore della modalità ingrandita: tenuto allineato alla regola CSS
-// html.zoom-big{zoom:1.3}. Serve a JS solo per documentazione/riferimento: le
-// misure a runtime rilevano lo zoom da sole (vedi placeMidlinesFor).
-var ZOOM_BIG_FACTOR = 1.3;
 // Modalità ingrandita (dalla v12.14): 130% dell'intera pagina via la proprietà
 // `zoom` su <html>, cioè l'equivalente dello zoom del browser (scala TUTTO in modo
 // uniforme, px pinnati inclusi, quindi gli allineamenti restano intatti).
@@ -10168,6 +10153,9 @@ function buildJumpArm(fab, home) {
   return {
     // Vero quando il tocco fa il salto invece di aprire il Pannello.
     armed: function() { return phase === 'ready'; },
+    // L'etichetta a riposo del FAB. A tasto armato si cambia quella messa da parte, o al
+    // rientro tornerebbe la lingua di prima.
+    label: function(t) { if (restLabel !== null) restLabel = t; else fab.setAttribute('aria-label', t); },
     // La corsa verso il capo che il chevron indica.
     // ⚠️⚠️ NON SERVE NESSUNA GUARDIA CHE ESCLUDA LA CORSA DAL CONTO DEL GESTO, ed è la
     // stessa misura fatta in AIV: la corsa muove la pagina NEL VERSO che il chevron già
@@ -10195,7 +10183,7 @@ function buildControlPanel() {
   panel.setAttribute('tabindex', '-1');
   var fab = document.createElement('button');
   fab.id = 'ctrl-fab'; fab.className = 'fab-btn ctrl-fab';
-  fab.setAttribute('aria-label', 'Filtri e legenda');
+  fab.setAttribute('aria-label', currentLang === 'it' ? 'Filtri e legenda' : 'Filters and legend');
   // Logo del FAB, QUARTA versione, scelta dall'utente il 2026-08-22 (`Mare e sole.svg`
   // nel suo invio): un'onda e un sole. Arrivata insieme al monogramma della `0.20`, che
   // ha sostituito per un giro, e prima di quello c'erano la figura a onde del
@@ -10366,23 +10354,19 @@ function buildControlPanel() {
 // veniva riapplicata in coda allo script, con un secondo render completo
 // all'avvio (50-200 ms sprecati su mobile).
 // Ordine 'di fabbrica' (HTML = committato sul repo), catturato prima che
-// la bozza locale lo riordini: serve a 'Scarta' per tornare allo stato server.
-var DATI_SERVER_ORDER = dati.map(chiaveOrdine);
+// la bozza locale lo riordini: serve a 'Scarta' per tornare allo stato server, e a ogni
+// salvataggio che non è quello dell'ordine (vedi doCommit). ⚠️ Sono le VOCI, non i loro nomi:
+// un nome cambiato nell'editor non troverebbe più il suo posto.
+var DATI_SERVER_ORDER = dati.slice();
 (function(){
   // Chiave unica (i nomi sono sempre italiani). Qui NON esistono chiavi legacy
   // da leggere in ripiego: il progetto nasce con questa, e i ripieghi del motore
   // di provenienza puntavano alle bozze di un altro sito.
-  var _raw = LS.getItem('earthsea-ranking-v1');
-  if (!_raw) return;
-  try {
-    var _saved = JSON.parse(_raw);
-    if (!Array.isArray(_saved)) return;
-    var _names = (typeof _saved[0] === 'string') ? _saved : _saved.map(function(d){ return d.nome; });
-    // orderByNames (function declaration, quindi già disponibile qui)
-    // consuma una coda per nome: robusta
-    // con gli omonimi (Galdor ×3, Rúmil ×2), niente doppioni né perdite.
-    dati = orderByNames(dati.slice(), _names);
-  } catch(e) {}
+  // draftNames e orderByNames sono function declaration, quindi già disponibili
+  // qui; la seconda consuma una coda per nome: robusta
+  // con gli omonimi (Galdor ×3, Rúmil ×2), niente doppioni né perdite.
+  var _names = draftNames();
+  if (_names) dati = orderByNames(dati.slice(), _names);
 })();
 
 buildControlPanel();
@@ -10449,24 +10433,25 @@ function showJumpFabsTemporarily() {
   var BOT = '<svg viewBox="0 0 24 24"><line x1="6" y1="16" x2="18" y2="16"/><polyline points="7 8 12 13 17 8"/></svg>';
   var PGUP = '<svg viewBox="0 0 24 24"><polyline points="6 15 12 9 18 15"/></svg>';
   var PGDN = '<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>';
-  function mk(svg, label, fn){
+  function mk(svg, it, en, fn){
     var b = document.createElement('button');
     b.className = 'jump-fab'; b.appendChild(svgNodo(svg));
-    b.title = label; b.setAttribute('aria-label', label);
+    b._lbl = [it, en];
     b.addEventListener('click', fn);
     return b;
   }
   // Scroll dei tasti flottanti: fluido (pageScrollTo con smooth=true, easing
   // quintico ease-out, effetto inerzia). Le scorciatoie Ctrl+Freccia usano la
   // stessa funzione ma istantanea (smooth omesso).
-  var btnTop  = mk(TOP,  'Vai in cima',  function(){ pageScrollTo(0, true); });
-  var btnPgUp = mk(PGUP, 'Pagina su',    function(){ pageScrollTo(sEl().scrollTop - window.innerHeight * 0.85, true); });
-  var btnPgDn = mk(PGDN, 'Pagina giù',   function(){ pageScrollTo(sEl().scrollTop + window.innerHeight * 0.85, true); });
-  var btnBot  = mk(BOT,  'Vai in fondo', function(){ vaiInFondo(true); });
+  var btnTop  = mk(TOP,  'Vai in cima',  'Go to top',    function(){ pageScrollTo(0, true); });
+  var btnPgUp = mk(PGUP, 'Pagina su',    'Page up',      function(){ pageScrollTo(sEl().scrollTop - window.innerHeight * 0.85, true); });
+  var btnPgDn = mk(PGDN, 'Pagina giù',   'Page down',    function(){ pageScrollTo(sEl().scrollTop + window.innerHeight * 0.85, true); });
+  var btnBot  = mk(BOT,  'Vai in fondo', 'Go to bottom', function(){ vaiInFondo(true); });
   wrap.appendChild(btnTop);
   wrap.appendChild(btnPgUp);
   wrap.appendChild(btnPgDn);
   wrap.appendChild(btnBot);
+  etichettePulsanti();
   document.body.appendChild(wrap);
   wrap._upd = function(){
     var atTop = window.scrollY <= 1;
@@ -10488,6 +10473,34 @@ let saveUnlocked = false;
 // Parola d'ordine admin: tenuta solo in memoria per la sessione, validata dal
 // proxy server-side. Non finisce mai nel localStorage né nel sorgente pubblico.
 let adminPassword = '';
+// SHA del dati.js da cui è partita questa pagina, vuoto fino allo sblocco. Ogni salvataggio lo
+// manda al Worker, che rifiuta se nel repo il file è un altro: il client invia sempre l'elenco
+// intero, e una pagina coi dati vecchi cancellerebbe il salvataggio di prima senza un errore.
+let datiSha = '';
+// Vero se i dati in memoria sono ancora quelli del server, e allora ne segna lo SHA. ⚠️ Una pagina
+// appena ricaricata può averli vecchi: Pages dà a dati.js dieci minuti di cache. `reload` va in
+// rete e rinnova la copia del browser, quindi il ricaricamento DOPO prende quella nuova.
+// `shaServer` è lo SHA letto dal Worker su GitHub: vede anche un salvataggio che Pages non ha
+// ancora pubblicato.
+async function datiAggiornati(shaServer) {
+  const res = await fetch('dati.js', { cache: 'reload' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const buf = await res.arrayBuffer();
+  const src = new TextDecoder().decode(buf);
+  const mem = { datiVersion: window.datiVersion, cardColors: window.cardColors, badgeAdjust: window.badgeAdjust,
+                siteFlags: window.siteFlags, dati: DATI_SERVER_ORDER };
+  const uguali = Object.keys(mem).every(function(n){
+    const m = new RegExp('^var[ \\t]+' + n + '[ \\t]*=([\\s\\S]*?);[ \\t]*$', 'm').exec(src);
+    return (m ? JSON.stringify(JSON.parse(m[1])) : undefined) === JSON.stringify(mem[n]);
+  });
+  if (!uguali) return false;
+  // Lo SHA di un blob git: lo stesso che l'API di GitHub dà al file.
+  const blob = await new Blob(['blob ' + buf.byteLength + '\0', buf]).arrayBuffer();
+  const sha = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1', blob)), b => b.toString(16).padStart(2, '0')).join('');
+  if (shaServer && shaServer !== sha) return false;
+  datiSha = sha;
+  return true;
+}
 // URL del proxy admin (Cloudflare Worker). Non è un segreto: è solo l'endpoint.
 // Overridabile al volo dal campo "Proxy" nell'editor admin (localStorage).
 //
@@ -10770,7 +10783,7 @@ function doSave(btn) {
   if (_saving) return;
   _saving = true;
   if (btn) { btn.style.opacity = '0.35'; btn.disabled = true; }
-  doCommit('classifica: aggiorna ordine', null, null, true).then(res => {
+  doCommit('classifica: aggiorna ordine', null, null, true, null, null, true).then(res => {
     if (!res.ok) {
       var msg = res.reason || 'errore sconosciuto';
       if (msg === 'no-auth') msg = 'sessione scaduta - sblocca di nuovo';
@@ -10800,7 +10813,15 @@ function doSave(btn) {
   });
 }
 
-async function doCommit(msg, payload, cardColors, keepVersion, badgeAdjustCfg, siteFlagsCfg) {
+// Un salvataggio alla volta: ognuno dichiara la base lasciata da quello prima, e due clic
+// ravvicinati (due colori) farebbero rifiutare il secondo.
+var _commitQueue = Promise.resolve();
+function doCommit(...args) {
+  const p = _commitQueue.then(() => commitNow(...args));
+  _commitQueue = p.catch(() => {});
+  return p;
+}
+async function commitNow(msg, payload, cardColors, keepVersion, badgeAdjustCfg, siteFlagsCfg, ordine) {
   // payload opzionale: consente di committare una copia senza aver ancora
   // mutato l'array globale `dati` (vedi editor admin). Default: `dati`.
   // cardColors opzionale: config colori editabile (Fase 2). Se passata, il Worker
@@ -10808,7 +10829,11 @@ async function doCommit(msg, payload, cardColors, keepVersion, badgeAdjustCfg, s
   // keepVersion: se true il Worker NON bumpa datiVersion. Lo passano tutti i
   // salvataggi che non toccano i CONTENUTI: colori, flag di sito, riordino e
   // micro-aggiustamenti dei badge. Bumpano i soli testi del dataset.
-  const data = payload || dati;
+  // ordine: true nel solo salvataggio dell'ordine. Ogni altro manda le voci nell'ordine del
+  // server, o un riordino tenuto come bozza locale andrebbe online con un colore o un testo.
+  // ⚠️ Per posizione e non per nome: il nome può essere proprio il testo che si salva.
+  const src = payload || dati;
+  const data = ordine ? src.slice() : DATI_SERVER_ORDER.map(d => src[dati.indexOf(d)]);
   if (!adminPassword) return { ok: false, reason: 'no-auth' };
   // Il commit passa dal proxy: il browser invia solo l'array dati e la parola
   // d'ordine; il PAT vive lato server e fa il read-modify-write su GitHub.
@@ -10816,24 +10841,41 @@ async function doCommit(msg, payload, cardColors, keepVersion, badgeAdjustCfg, s
     const res = await fetch(proxyUrl(), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.assign({ action: 'commit', password: adminPassword, dati: data, message: msg || 'admin: aggiorna' }, cardColors ? { cardColors: cardColors } : {}, keepVersion ? { keepVersion: true } : {}, badgeAdjustCfg ? { badgeAdjust: badgeAdjustCfg } : {}, siteFlagsCfg ? { siteFlags: siteFlagsCfg } : {}))
+      body: JSON.stringify(Object.assign({ action: 'commit', password: adminPassword, baseSha: datiSha, dati: data, message: msg || 'admin: aggiorna' }, cardColors ? { cardColors: cardColors } : {}, keepVersion ? { keepVersion: true } : {}, badgeAdjustCfg ? { badgeAdjust: badgeAdjustCfg } : {}, siteFlagsCfg ? { siteFlags: siteFlagsCfg } : {}))
     });
     let r = {};
     try { r = await res.json(); } catch (e) {}
     if (!res.ok || !r.ok) {
       // Sessione scaduta: si torna visitatori, blocco della selezione compreso.
       if (res.status === 401) { adminPassword = ''; saveUnlocked = false; }
+      // Il file nel repo è cambiato dopo l'apertura di questa pagina: il Worker non ha scritto
+      // niente. Si rinnova la copia del browser, così ricaricare basta.
+      if (r.error === 'stale') {
+        fetch('dati.js', { cache: 'reload' }).catch(() => {});
+        // Un riordino vive solo in memoria: senza la bozza, ricaricare lo cancellerebbe.
+        if (ordine) {
+          saveLocalDraft();
+          return { ok: false, reason: currentLang === 'it'
+            ? 'i dati sul server sono cambiati. Il nuovo ordine resta in questo browser: ricarica la pagina e salvalo di nuovo.'
+            : 'the data on the server changed. Your new order is kept in this browser: reload the page and save it again.' };
+        }
+        return { ok: false, reason: currentLang === 'it'
+          ? 'i dati sul server sono cambiati. Copia i testi non salvati e ricarica la pagina.'
+          : 'the data on the server changed. Copy any unsaved text and reload the page.' };
+      }
       return { ok: false, reason: r.error || ('HTTP ' + res.status) };
     }
     // Il Worker ha incrementato la versione (patch) e la restituisce: aggiorna
     // subito il badge senza ricaricare la pagina.
     if (r.version) setVersionBadge(r.version);
-    // Il commit è andato: l'ordine committato È il nuovo ordine del server,
-    // quindi la bozza-ordine locale va invalidata (altrimenti il loader la
-    // riapplicherebbe per sempre, mascherando ogni modifica arrivata via git)
-    // e lo snapshot per 'Scarta' va aggiornato al nuovo stato.
-    clearDraftOrderKeys();
-    DATI_SERVER_ORDER = data.map(chiaveOrdine);
+    // La base del salvataggio dopo: il file appena scritto.
+    if (r.sha) datiSha = r.sha;
+    // Il commit è andato: le voci committate SONO il nuovo stato del server, e lo snapshot
+    // per 'Scarta' le segue. La bozza-ordine locale si invalida solo se è andato online
+    // l'ordine (altrimenti il loader la riapplicherebbe per sempre, mascherando ogni
+    // modifica arrivata via git): dopo un salvataggio di altro tipo è ancora una bozza.
+    if (ordine) clearDraftOrderKeys();
+    DATI_SERVER_ORDER = data;
     return { ok: true, version: r.version };
   } catch (err) {
     return { ok: false, reason: err.message };
@@ -10872,12 +10914,16 @@ function showPasswordModal(promptText, onSuccess, extra) {
     // rete/blocco o un rate-limit (429) mostravano lo STESSO testo, mascherando
     // la causa reale (utile p.es. sul bug 'mai riconosciuta da mobile').
     const MSG = { auth: 'Password errata', rate: 'Troppi tentativi: attendi circa un minuto', net: 'Impossibile contattare il server (rete assente o richiesta bloccata)',
+                  old: 'I dati sul server sono più nuovi di quelli di questa pagina. Ricaricala, e se non basta riprova fra un minuto.',
+                  oldOrder: 'I dati sul server sono più nuovi di quelli di questa pagina. Il nuovo ordine resta in questo browser: ricarica la pagina e salvalo di nuovo. Se non basta, riprova fra un minuto.',
                   noproxy: 'Nessun proxy admin configurato: usa Esporta' };
+    let errT = 0;
     const fail = (kind) => {
       inp.style.borderColor = 'rgba(220,80,80,0.8)'; inp.value = '';
       errMsg.textContent = MSG[kind] || MSG.auth;
       errMsg.style.opacity = '1';
-      setTimeout(() => { inp.style.borderColor = ''; errMsg.style.opacity = '0'; }, 3400);
+      clearTimeout(errT);
+      errT = setTimeout(() => { inp.style.borderColor = ''; errMsg.style.opacity = '0'; }, /^old/.test(kind) ? 12000 : 3400);
     };
     let authing = false; // anti-rientro: Invio ripetuto non deve rilanciare l'auth in volo
     const tryAuth = async () => {
@@ -10905,7 +10951,13 @@ function showPasswordModal(promptText, onSuccess, extra) {
           body: JSON.stringify({ action: 'auth', password: pw })
         });
         if (res.status === 429) outcome = 'rate';
-        else { let r = {}; try { r = await res.json(); } catch (e) {} outcome = (res.ok && r.ok) ? 'ok' : 'auth'; }
+        else { let r = {}; try { r = await res.json(); } catch (e) {} outcome = (res.ok && r.ok) ? 'ok' : 'auth';
+               // Coi dati vecchi non si entra: ogni salvataggio sarebbe rifiutato, coi testi già scritti.
+               if (outcome === 'ok' && !datiSha && !(await datiAggiornati(r.sha))) {
+                 // Un riordino non salvato passa in bozza, o ricaricare lo cancellerebbe.
+                 outcome = dati.some((d, i) => d !== DATI_SERVER_ORDER[i]) ? 'oldOrder' : 'old';
+                 if (outcome === 'oldOrder') saveLocalDraft();
+               } }
       } catch (e) { outcome = 'net'; }
       cb.disabled = false;
       if (outcome !== 'ok') { fail(outcome); authing = false; return; }
@@ -11091,6 +11143,7 @@ if ('serviceWorker' in navigator) {
     var bd = document.getElementById('modal-backdrop');
     return !!(document.getElementById('imgv') || document.getElementById('fab-modal') ||
       document.getElementById('note-modal') || document.getElementById('res-modal') ||
+      document.getElementById('site-search') || document.querySelector('.admin-overlay') ||
       (bd && bd.classList.contains('active')) || panelOpen());
   }
   function closeTop(){
@@ -11099,12 +11152,28 @@ if ('serviceWorker' in navigator) {
     if ((el = document.getElementById('fab-modal'))){ var x = el.querySelector('.modal-close, .fab-modal-close'); if (x) x.click(); return; }
     if ((el = document.getElementById('note-modal'))){ var x = el.querySelector('.modal-close, .fab-modal-close'); if (x) x.click(); return; }
     if ((el = document.getElementById('res-modal'))){ var x = el.querySelector('.modal-close, .fab-modal-close'); if (x) x.click(); return; }
+    // Su touch la × della ricerca è nascosta, ma il suo clic funziona lo stesso.
+    if ((el = document.getElementById('site-search'))){ el.querySelector('.modal-close').click(); return; }
+    // L'editor admin esce dal suo tasto, che chiede conferma se ci sono testi non salvati. Prima
+    // si chiude la sua ricerca; la domanda su un campo vuoto (senza id) vuole la sua risposta.
+    if ((el = document.querySelector('.admin-overlay'))){
+      var cerca = el.querySelector('.admin-search-backdrop');
+      if (cerca) cerca.onmousedown();
+      else if (!document.querySelector('.fab-modal-overlay')) el.querySelector('.admin-btn-back').click();
+      return;
+    }
     if (panelOpen()) toggleControlPanel();
   }
   var trapped = false, selfPop = false;
+  // ⚠️ Alla voce di partenza si torna SENZA che il browser ripristini lo scorrimento che aveva
+  // (`manual` vale per la voce su cui si scrive): la ricerca chiude e corre alla card scelta
+  // nello stesso momento, e il ripristino fermerebbe la corsa. Al ritorno si rimette `auto`.
+  function arma(){
+    try { history.scrollRestoration = 'manual'; history.pushState({ ardaOverlay: 1 }, ''); history.scrollRestoration = 'auto'; } catch (e) {}
+  }
   function refresh(){
     var open = anyOpen();
-    if (open && !trapped){ trapped = true; try { history.pushState({ ardaOverlay: 1 }, ''); } catch (e) {} }
+    if (open && !trapped){ trapped = true; arma(); }
     else if (!open && trapped){ trapped = false; selfPop = true; try { history.back(); } catch (e) { selfPop = false; } }
   }
   var obs = new MutationObserver(refresh);
@@ -11112,6 +11181,7 @@ if ('serviceWorker' in navigator) {
   var bd0 = document.getElementById('modal-backdrop'); if (bd0) obs.observe(bd0, { attributes: true, attributeFilter: ['class'] });
   var pnl0 = document.getElementById('ctrl-panel'); if (pnl0) obs.observe(pnl0, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('popstate', function(){
+    try { history.scrollRestoration = 'auto'; } catch (e) {}
     // ⚠️ Consumando la trappola si TORNA a una voce di cronologia il cui indirizzo
     // era stato riscritto mentre l'overlay era aperto (il suo permalink), quindi
     // l'indirizzo va risincronizzato qui: senza, chiudendo una nota in barra
@@ -11120,7 +11190,7 @@ if ('serviceWorker' in navigator) {
     if (anyOpen()){
       closeTop();
       trapped = anyOpen();
-      if (trapped){ try { history.pushState({ ardaOverlay: 1 }, ''); } catch (e) {} }
+      if (trapped) arma();
     } else { trapped = false; }
   });
 })();
