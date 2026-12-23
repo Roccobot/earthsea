@@ -57,6 +57,21 @@ all'account:
 ⚠️ Finché i secret non ci sono, lo sblocco admin risponde `no-admin-password` e il
 salvataggio `no-github-pat`.
 
+## Da quale file parte un salvataggio
+
+Il sito manda sempre l'elenco intero delle voci, quindi una pagina coi dati vecchi (una scheda
+rimasta aperta, o una pagina ricaricata mentre la cache dà ancora il file di prima) cancellerebbe il
+salvataggio precedente senza un errore. Per questo ogni `commit` dichiara in **`baseSha`** lo SHA del
+`dati.js` da cui la pagina è partita, e il Worker scrive solo se è quello del file nel repo.
+
+- Se il file è cambiato risponde `409` con `stale`, e la pagina dice di copiare i testi non salvati e
+  di ricaricare. Senza `baseSha` risponde `409` con un messaggio leggibile, perché quella è una
+  pagina aperta prima di questo controllo e mostra l'errore così com'è.
+- Si confronta lo SHA e non la versione, perché i salvataggi di ordine, colori ed effetti
+  (`keepVersion`) non la alzano.
+- `auth` e `commit` restituiscono lo **`sha`** corrente: dal primo la pagina sa allo sblocco se i suoi
+  dati sono vecchi, dal secondo prende la base del salvataggio dopo.
+
 ## In alternativa, da riga di comando
 
 ```bash
@@ -85,8 +100,9 @@ Va lanciato **prima di ogni modifica** a `rewriteDatiFile`, perché l'unico altr
 di provarla sarebbe un salvataggio in produzione, cioè sul file che quella funzione
 esiste per non rovinare. Controlla che i 28 commenti di `dati.js` sopravvivano, che un
 salvataggio ordinario cambi **solo** la riga della versione, che il risultato sia
-JavaScript valido, e che una riscrittura senza le sue ancore venga **rifiutata**
-invece di produrre un file mezzo fatto.
+JavaScript valido, che un testo col segno del dollaro arrivi com'è, e che una
+riscrittura senza le sue ancore venga **rifiutata** invece di produrre un file mezzo
+fatto.
 
 ## Dopo un ricollegamento della Git integration
 

@@ -119,6 +119,9 @@ export function rewriteDatiFile(src, dati, version, cardColors, badgeAdjust, sit
   var reVer = /^var[ \t]+datiVersion[ \t]*=[ \t]*["'][^"'\n]*["'][ \t]*;/m;
   if (!reVer.test(out)) return { error: 'ancora-version' };
   out = out.replace(reVer, 'var datiVersion = "' + version + '";');
+  // ⚠️ I testi e le config entrano in `replace` attraverso una FUNZIONE, mai come stringa: in
+  // una stringa di sostituzione il dollaro è un comando (`$$`, `$&`, `$'`), e un testo che lo
+  // contiene uscirebbe diverso, o romperebbe il file.
 
   // 2. Le config, una riga ciascuna. Presente -> sostituita; assente ma inviata ->
   // inserita subito dopo l'ultima dichiarazione già presente, che a file nuovo è
@@ -130,7 +133,7 @@ export function rewriteDatiFile(src, dati, version, cardColors, badgeAdjust, sit
     if (val === null || val === undefined) continue;
     var riga = 'var ' + nome + ' = ' + JSON.stringify(val) + ';';
     var re = new RegExp('^var[ \\t]+' + nome + '[ \\t]*=[ \\t]*\\{[^\\n]*\\}[ \\t]*;', 'm');
-    if (re.test(out)) { out = out.replace(re, riga); continue; }
+    if (re.test(out)) { out = out.replace(re, () => riga); continue; }
     // Inserimento: dopo l'ultima fra le dichiarazioni che precedono questa.
     var ancore = ['datiVersion'].concat(cfg.slice(0, i).map(function (c) { return c[0]; }));
     var pos = -1, fine = -1;
@@ -151,7 +154,7 @@ export function rewriteDatiFile(src, dati, version, cardColors, badgeAdjust, sit
   var blocco = 'var dati = [\n' +
     dati.map(function (d) { return JSON.stringify(d); }).join(',\n') +
     '\n];';
-  out = out.replace(reDati, blocco);
+  out = out.replace(reDati, () => blocco);
 
   // 4. Presidi sul risultato, prima di restituirlo. Contano i COMMENTI perché è
   // proprio quello che questa funzione esiste per non perdere: se dopo la
@@ -356,7 +359,7 @@ export default {
     // serratura è fail-closed e in quel caso rifiuta tutto. Significa 'admin
     // inutilizzabile finché non metti il secret'.
     if (request.method !== 'POST') {
-      return json({ ok: false, error: 'method', rev: 4, rl: !!env.RL_DO, site: 'earthsea',
+      return json({ ok: false, error: 'method', rev: 5, rl: !!env.RL_DO, site: 'earthsea',
         pw: !!(env.ADMIN_PASSWORD && String(env.ADMIN_PASSWORD).length),
         pat: !!(env.GITHUB_PAT && String(env.GITHUB_PAT).length) }, 405, ch);
     }
@@ -397,12 +400,34 @@ export default {
       return json({ ok: false, error: 'auth' }, 401, ch);
     }
 
-    // Solo verifica password (sblocco UI).
-    if (body.action === 'auth') return json({ ok: true }, 200, ch);
+    const ghHeaders = {
+      'Authorization': 'token ' + env.GITHUB_PAT,
+      'Accept': 'application/vnd.github.v3+json',
+      'User-Agent': 'earthsea-admin-proxy',
+    };
+
+    // Verifica password (sblocco UI), con lo SHA corrente di dati.js: la pagina sa subito se
+    // i suoi dati sono vecchi, prima che qualcuno scriva testi che il commit rifiuterebbe.
+    // Lo SHA è un di più: se GitHub non risponde, lo sblocco vale lo stesso.
+    if (body.action === 'auth') {
+      let sha;
+      try {
+        const get = await fetchT(GH_API + '?_=' + Date.now(), { headers: ghHeaders });
+        if (get.ok) sha = (await get.json()).sha;
+      } catch (e) {}
+      return json({ ok: true, sha: sha }, 200, ch);
+    }
 
     // Commit dell'array dati.
     if (body.action === 'commit') {
       if (!Array.isArray(body.dati)) return json({ ok: false, error: 'no-dati' }, 400, ch);
+      // Lo SHA del dati.js da cui la pagina è partita è OBBLIGATORIO: il client manda sempre
+      // l'elenco intero, quindi una pagina coi dati vecchi riscriverebbe quelli nuovi senza un
+      // errore. Chi non lo dichiara è una pagina aperta prima di questo controllo: il messaggio
+      // è per chi la usa, perché quella pagina mostra l'errore così com'è.
+      if (typeof body.baseSha !== 'string' || !body.baseSha) {
+        return json({ ok: false, error: 'pagina vecchia: ricaricala e riprova' }, 409, ch);
+      }
       if (body.dati.length < DATI_MIN || body.dati.length > DATI_MAX) {
         return json({ ok: false, error: 'dati-size (' + body.dati.length + ' voci)' }, 400, ch);
       }
@@ -425,16 +450,12 @@ export default {
       // un 500 di sistema PRIVO di header CORS: il browser lo blocca e mostra il
       // generico 'Failed to fetch', mascherando l'errore reale.
       try {
-        const ghHeaders = {
-          'Authorization': 'token ' + env.GITHUB_PAT,
-          'Accept': 'application/vnd.github.v3+json',
-          'User-Agent': 'earthsea-admin-proxy',
-        };
         if (!env.GITHUB_PAT) return json({ ok: false, error: 'no-github-pat' }, 500, ch);
         const msg = String(body.message || 'admin: aggiorna').slice(0, MSG_MAX);
-        // Read-modify-write con UN retry sul conflitto SHA (409): se un altro
-        // salvataggio si è infilato fra il GET e il PUT, si riprende uno SHA
-        // fresco e si ritenta una volta sola.
+        // Read-modify-write con UN retry sul 409 di GitHub, che arriva anche quando
+        // un altro commit del repo si infila fra il GET e il PUT senza toccare dati.js.
+        // Se invece ha toccato dati.js, la seconda lettura trova uno SHA diverso dalla
+        // base e risponde `stale`.
         let newVersion = null;
         for (let attempt = 0; attempt < 2; attempt++) {
           // SHA sempre fresco. NB: il runtime dei Workers NON implementa l'opzione
@@ -446,6 +467,9 @@ export default {
           if (!fd || typeof fd.sha !== 'string') {
             return json({ ok: false, error: 'gh-no-sha (path errato?)' }, 502, ch);
           }
+          // Il file è cambiato dopo che la pagina l'ha letto: non si scrive niente. Si
+          // confronta lo SHA e non la versione, che i salvataggi con keepVersion non alzano.
+          if (fd.sha !== body.baseSha) return json({ ok: false, error: 'stale' }, 409, ch);
           // Il sorgente corrente serve per DUE cose: leggerne la versione e le
           // config da preservare, e farne la BASE della riscrittura (i commenti
           // vivono là dentro). Lo SHA del GET rende il ciclo race-safe.
@@ -475,7 +499,12 @@ export default {
               sha: fd.sha,
             }),
           });
-          if (put.ok) return json({ ok: true, version: newVersion }, 200, ch);
+          if (put.ok) {
+            // Lo SHA nuovo torna alla pagina, che lo usa come base del salvataggio dopo.
+            let sha;
+            try { sha = (await put.json()).content.sha; } catch (e) {}
+            return json({ ok: true, version: newVersion, sha: sha }, 200, ch);
+          }
           if (put.status === 409 && attempt === 0) continue; // SHA scaduto: retry
           // Dettaglio nei log del Worker, messaggio SINTETICO al client (mai
           // rilanciare testuale la risposta interna di GitHub).
